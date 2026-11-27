@@ -1,0 +1,21 @@
+{
+  "name": "daily-log",
+  "version": "1.0.0",
+  "description": "日々の出来事や作業内容を記録する Daily Log",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js",
+    "build": "prisma generate && prisma db push"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "prisma": "^6.0.0",
+    "pug": "^3.0.3"
+  }
+}

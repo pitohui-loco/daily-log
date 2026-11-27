@@ -1,0 +1,30 @@
+extends layout
+
+block content
+  if error
+    .alert.alert-danger タイトルと本文の両方を入力してください。
+
+  .card.shadow-sm.mb-4
+    .card-body
+      h2.h5.card-title 新しい記録
+      form(method="post" action="/logs")
+        .mb-3
+          label.form-label(for="title") タイトル
+          input#title.form-control(type="text" name="title" maxlength="100" required)
+        .mb-3
+          label.form-label(for="content") 本文
+          textarea#content.form-control(name="content" rows="4" required)
+        button.btn.btn-primary(type="submit") 保存する
+
+  h2.h5.mb-3 記録一覧（新しい順）
+  if logs.length === 0
+    p.text-muted まだ記録がありません。
+  each log in logs
+    .card.shadow-sm.mb-3
+      .card-body
+        .d-flex.justify-content-between.align-items-start
+          h3.h6.card-title.mb-1= log.title
+          form(method="post" action=`/logs/${log.id}/delete` onsubmit="return confirm('この記録を削除しますか？')")
+            button.btn.btn-outline-danger.btn-sm(type="submit") 削除
+        small.text-muted= formatDate(log.createdAt)
+        p.card-text.mt-2(style="white-space: pre-wrap")= log.content
