@@ -4,11 +4,43 @@ html(lang="ja")
     meta(charset="utf-8")
     meta(name="viewport" content="width=device-width, initial-scale=1")
     title Daily Log
+    link(rel="icon" type="image/svg+xml" href="/favicon.svg")
+    //- 表示前にテーマを決めて、画面のちらつきを防ぐ
+    script.
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.setAttribute("data-bs-theme", t);
+        } catch (e) {}
+      })();
     link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet")
-  body.bg-light
-    nav.navbar.navbar-dark.bg-primary.mb-4
+  body.bg-body-tertiary
+    nav.navbar.bg-primary.mb-4(data-bs-theme="dark")
       .container
-        span.navbar-brand.mb-0.h1 📝 Daily Log
+        a.navbar-brand.mb-0.h1(href="/") Daily Log
+        .d-flex.align-items-center.gap-2
+          if user
+            span.navbar-text.me-1= user.username
+          button#themeToggle.btn.btn-outline-light.btn-sm(type="button" aria-label="ダークモード切り替え") 🌙
+          if user
+            form.m-0(method="post" action="/logout")
+              button.btn.btn-outline-light.btn-sm(type="submit") ログアウト
     main.container(style="max-width: 720px")
       block content
-    footer.text-center.text-muted.small.py-4 Daily Log
+    footer.text-center.text-body-secondary.small.py-4 Daily Log
+    script.
+      (function () {
+        var btn = document.getElementById("themeToggle");
+        var root = document.documentElement;
+        function render() {
+          btn.textContent = root.getAttribute("data-bs-theme") === "dark" ? "☀️" : "🌙";
+        }
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-bs-theme", next);
+          try { localStorage.setItem("theme", next); } catch (e) {}
+          render();
+        });
+        render();
+      })();

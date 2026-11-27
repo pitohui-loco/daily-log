@@ -15,3 +15,4 @@ http://localhost:3000 を開く。止めるときは `Ctrl+C`、データも消�
 2. Web Service を作成（GitHubのリポジトリを接続）
    - Language（Runtime）：`Docker`（Dockerfile が自動で使われる）
    - Environment：`DATABASE_URL` に上記のURLを設定
+   - Environment：`SESSION_SECRET` に長いランダムな文字列を設定（例：`openssl rand -hex 32` の出力）

@@ -19,6 +19,7 @@ services:
       - "3000:3000"
     environment:
       DATABASE_URL: postgresql://postgres:password@db:5432/dailylog
+      SESSION_SECRET: local-dev-secret-change-me
     depends_on:
       db:
         condition: service_healthy

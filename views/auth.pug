@@ -1,0 +1,37 @@
+extends layout
+
+block content
+  .card.shadow-sm.mx-auto(style="max-width: 420px")
+    .card-body
+      h2.h5.card-title.mb-3
+        if mode === "login"
+          | ログイン
+        else
+          | 新規登録
+      if error
+        .alert.alert-danger= error
+      form(method="post" action=(mode === "login" ? "/login" : "/register"))
+        .mb-3
+          label.form-label(for="username") ユーザー名
+          input#username.form-control(type="text" name="username" value=username maxlength="20" autocomplete="username" required)
+          if mode === "register"
+            .form-text 半角英数字とアンダースコア、3〜20文字
+        .mb-3
+          label.form-label(for="password") パスワード
+          input#password.form-control(type="password" name="password" autocomplete=(mode === "login" ? "current-password" : "new-password") required)
+          if mode === "register"
+            .form-text 8文字以上
+        button.btn.btn-primary.w-100(type="submit")
+          if mode === "login"
+            | ログイン
+          else
+            | 登録してはじめる
+      hr
+      if mode === "login"
+        p.mb-0.small
+          | アカウントがない場合は
+          a(href="/register") 新規登録
+      else
+        p.mb-0.small
+          | 登録済みの場合は
+          a(href="/login") ログイン
